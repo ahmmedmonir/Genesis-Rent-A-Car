@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Page SEO Content Draft (Before &amp; After) | Genesis Rent A Car</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070a09;
+      --bg-dark-card: #111614;
+      --bg-dark-elev: #171e1b;
+      --border-dark: #25302b;
+      --bg-light: #ffffff;
+      --bg-subtle: #f7f9f8;
+      --border-light: #e2e8f0;
+      --brand-green: #03f03e;
+      --brand-green-solid: #16a34a;
+      --brand-yellow: #ffc400;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --max-w: 1220px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
+      background: #0b0f0d;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Manrope", system-ui, sans-serif;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Sticky Review & Diff Control Bar */
+    .review-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: rgba(9, 13, 11, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(3, 240, 62, 0.35);
+      color: #f8fafc;
+      padding: 10px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .review-toolbar__inner {
+      max-width: 1320px;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-toolbar__brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .draft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .review-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .legend-chip--old {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      text-decoration: line-through;
+    }
+
+    .legend-chip--new {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .legend-chip--prop {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .review-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rt-btn {
+      font-family: "Manrope", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #171e1b;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rt-btn[aria-pressed="true"] {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .rt-btn:hover {
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+
+    /* Diff Highlight System (Hidden automatically when body.clean-mode is set) */
+    .widget-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 5px;
+      vertical-align: middle;
+    }
+
+    .widget-tag--light {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .diff-before {
+      display: inline-block;
+      margin: 4px 0 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 500;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fecaca;
+      border: 1px dashed rgba(239, 68, 68, 0.45);
+    }
+
+    .diff-before--light {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .diff-before s {
+      opacity: 0.92;
+    }
+
+    .diff-before strong {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    mark.seo-hl {
+      background: rgba(34, 197, 94, 0.24);
+      color: #bbf7d0;
+      border-bottom: 2px solid #22c55e;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .light-section mark.seo-hl,
+    .diff-summary-card mark.seo-hl {
+      background: #dcfce7;
+      color: #14532d;
+      border-bottom: 2px solid #16a34a;
+    }
+
+    .new-sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .new-sec-badge--light {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+
+    body.clean-mode .widget-tag,
+    body.clean-mode .diff-before,
+    body.clean-mode .new-sec-badge,
+    body.clean-mode .seo-meta-panel,
+    body.clean-mode .diff-matrix-section {
+      display: none !important;
+    }
+
+    body.clean-mode mark.seo-hl {
+      background: transparent !important;
+      color: inherit !important;
+      border-bottom: none !important;
+      padding: 0 !important;
+      font-weight: inherit !important;
+    }
+
+    /* SEO Meta & Keyword Coverage Summary Panel */
+    .seo-meta-panel {
+      background: #0d1310;
+      border-bottom: 1px solid var(--border-dark);
+      color: #e2e8f0;
+      padding: 20px 0;
+    }
+
+    .seo-meta-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+
+    .meta-box {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .meta-box h3 {
+      font-size: 14px;
+      color: #4ade80;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .meta-row {
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .meta-row:last-child { margin-bottom: 0; }
+
+    .meta-row label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .kw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kw-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    /* Site Header (Visual Parity) */
+    .promo-strip {
+      background: linear-gradient(90deg, #ff1675 0%, #16a34a 52%, #ff0f6c 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .site-header {
+      background: #0b0e0d;
+      border-bottom: 1px solid #1e2723;
+      padding: 12px 0;
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-header__logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .site-header__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-green {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-yellow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffc400;
+      color: #0f172a;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 12px 24px;
+      border-radius: 999px;
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 999px;
+    }
+
+    /* Section [0]: Hero */
+    .hero-section {
+      position: relative;
+      background:
+        linear-gradient(95deg, rgba(7, 10, 9, 0.94) 0%, rgba(7, 10, 9, 0.78) 54%, rgba(7, 10, 9, 0.45) 100%),
+        url("https://genesisrentacar.com.bd/wp-content/uploads/2026/05/young-handsome-man-sitting-car-scaled.jpg") center / cover no-repeat;
+      color: #ffffff;
+      padding: 64px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(3, 240, 62, 0.12);
+      border: 1px solid rgba(3, 240, 62, 0.35);
+      color: #86efac;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-section h1 {
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero-section h1 .accent { color: #03f03e; }
+
+    .hero-lead {
+      font-size: 15.5px;
+      color: #e2e8f0;
+      margin: 0 0 24px;
+      max-width: 580px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-stat span {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .hero-booking-mock {
+      background: rgba(17, 22, 20, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-booking-mock h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .hero-booking-mock p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 14px;
+    }
+
+    .mock-inputs {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mock-input {
+      background: #0a0e0c;
+      border: 1px solid #28342e;
+      color: #94a3b8;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    /* Section [1]-[2]: Trust Logos & Stats Bar (Light) */
+    .light-section {
+      background: #ffffff;
+      color: var(--text-dark);
+      padding: 58px 0;
+    }
+
+    .subtle-section {
+      background: #f7f9f8;
+      color: var(--text-dark);
+      padding: 56px 0;
+    }
+
+    .dark-section {
+      background: #070a09;
+      color: #ffffff;
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-pill--light {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .eyebrow-pill--dark {
+      background: rgba(3, 240, 62, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(3, 240, 62, 0.35);
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      margin: 0;
+      color: #64748b;
+    }
+
+    .dark-section .section-head p {
+      color: #cbd5e1;
+    }
+
+    .partners-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px 34px;
+      padding: 20px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .partners-row img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #16a34a;
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-box span {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Section [3]-[4]: Fleet Showcase */
+    .fleet-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .fleet-tab {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid #2e3833;
+      background: #141a17;
+      color: #cbd5e1;
+    }
+
+    .fleet-tab--active {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .fleet-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .fleet-card {
+      background: #111614;
+      border: 1px solid #242d29;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fleet-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #0d1210;
+    }
+
+    .fleet-card__body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .fleet-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .fleet-card__top h3 {
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .fleet-card__price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
+    .fleet-card__specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .fleet-card__btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .mini-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid #16a34a;
+      color: #4ade80;
+      background: rgba(22, 163, 74, 0.1);
+    }
+
+    /* Section [5]: Call Now CTA Strip */
+    .cta-strip {
+      background: linear-gradient(135deg, #0d3b1e 0%, #16a34a 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-strip h2 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      margin-bottom: 8px;
+    }
+
+    .cta-strip p {
+      margin: 0 0 12px;
+      color: #ecfdf5;
+      max-width: 620px;
+      font-size: 14.5px;
+    }
+
+    .cta-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #d1fae5;
+    }
+
+    /* Section [6]: 9 Car Rental Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .service-card__body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      color: #0f172a;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .service-card .learn-more {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #16a34a;
+    }
+
+    /* Section [7]: Promo Banner */
+    .promo-offer-box {
+      background: linear-gradient(120deg, #16a34a 0%, #065f46 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 34px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* Section [8]: Why Choose Us (Dark 4-Grid) */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .why-card {
+      background: #111614;
+      border: 1px solid #242d29;
+      border-radius: 16px;
+      padding: 22px 18px;
+    }
+
+    .why-card h3 {
+      font-size: 17px;
+      color: #4ade80;
+      margin-bottom: 8px;
+    }
+
+    .why-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    /* Section [9]: Monthly Package Banner */
+    .monthly-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .monthly-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .monthly-point {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .monthly-point h4 {
+      font-size: 14.5px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .monthly-point p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    /* Section [10]: Testimonials */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: #111614;
+      border: 1px solid #242d29;
+      border-radius: 16px;
+      padding: 22px;
+      color: #e2e8f0;
+    }
+
+    .review-card p {
+      font-size: 13.5px;
+      margin: 0 0 16px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-author img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Section [11]: Anywhere from Dhaka + Proposed Zone Block */
+    .dhaka-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .proposed-coverage-box {
+      margin: 16px 0 20px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #f0fdf4;
+      border: 1.5px dashed #16a34a;
+    }
+
+    body.clean-mode .proposed-coverage-box {
+      border-style: solid;
+      border-color: #bbf7d0;
+    }
+
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .zone-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Section [12]: FAQ */
+    .faq-list {
+      max-width: 900px;
+      margin-inline: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .faq-item h3 {
+      font-size: 15.5px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    /* Complete Change Matrix Table */
+    .diff-matrix-section {
+      background: #0d1310;
+      color: #e2e8f0;
+      padding: 56px 0;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .diff-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      background: #111614;
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .diff-table th {
+      background: #171e1b;
+      color: #4ade80;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-dark);
+      font-family: "Manrope", sans-serif;
+    }
+
+    .diff-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+    }
+
+    @media (max-width: 960px) {
+      .seo-meta-grid,
+      .hero-grid,
+      .stats-row,
+      .fleet-cards,
+      .services-grid,
+      .promo-offer-box,
+      .why-grid,
+      .monthly-grid,
+      .reviews-grid,
+      .dhaka-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-nav { display: none; }
+      .monthly-points { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Draft Control Bar -->
+  <div class="review-toolbar">
+    <div class="review-toolbar__inner">
+      <div class="review-toolbar__brand">
+        <span class="draft-pill">Home Page (ID 36) • Content Optimization Draft</span>
+        <div class="review-legend">
+          <span class="legend-chip legend-chip--old">Before (Existing)</span>
+          <span class="legend-chip legend-chip--new">After (Optimized Highlight)</span>
+          <span class="legend-chip legend-chip--prop">Proposed New Elementor Block</span>
+        </div>
+      </div>
+      <div class="review-actions">
+        <button class="rt-btn" id="btn-diff-mode" type="button" aria-pressed="true">Before / After Highlights</button>
+        <button class="rt-btn" id="btn-clean-mode" type="button" aria-pressed="false">Clean Live Preview</button>
+        <a class="rt-btn" href="#before-after-table">Summary Table ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO Meta & 14-Keyword Coverage Panel -->
+  <section class="seo-meta-panel" aria-label="Homepage SEO Metadata and Target Keywords">
+    <div class="container">
+      <div class="seo-meta-grid">
+        <div class="meta-box">
+          <h3>Rank Math SEO Meta (Page ID 36)</h3>
+          <div class="meta-row">
+            <label>Meta Title (Keep Un-Truncated Brand)</label>
+            <div class="diff-before"><strong>Before:</strong> <s>Rent a Car Service in Dhaka | Call: 01798-85-50-44 | Genesis Rent A Car</s> (truncated)</div>
+            <div><mark class="seo-hl">Rent a Car Service in Dhaka | Genesis Rent A Car</mark> (48 chars, Live &amp; clean)</div>
+          </div>
+          <div class="meta-row">
+            <label>Meta Description</label>
+            <div class="diff-before"><strong>Before:</strong> <s>Rent reliable cars in Dhaka &amp; Chittagong for daily trips, monthly packages, airport transfers &amp; intercity travel. Affordable rates, pro drivers, 24/7 support.</s></div>
+            <div><mark class="seo-hl">Looking for a reliable rent a car service in Dhaka? Book sedans, Toyota Hiace, Noah, and luxury vehicles with experienced drivers across Bangladesh.</mark> (147 chars)</div>
+          </div>
+          <div class="meta-row">
+            <label>Rank Math Focus Keywords</label>
+            <div class="diff-before"><strong>Before:</strong> <s>(Empty)</s></div>
+            <div><mark class="seo-hl">rent a car service, rent a car in dhaka, car rental in bangladesh, best car rental service in dhaka</mark></div>
+          </div>
+        </div>
+        <div class="meta-box">
+          <h3>All 14 Homepage GSC Queries (Placed Directly &amp; Naturally)</h3>
+          <div class="kw-pills">
+            <span class="kw-pill">✓ rent a car service</span>
+            <span class="kw-pill">✓ rent a car</span>
+            <span class="kw-pill">✓ car rental services</span>
+            <span class="kw-pill">✓ rent a car dhaka</span>
+            <span class="kw-pill">✓ rent a car in dhaka</span>
+            <span class="kw-pill">✓ car rental dhaka</span>
+            <span class="kw-pill">✓ car rental in dhaka</span>
+            <span class="kw-pill">✓ car rental in bangladesh</span>
+            <span class="kw-pill">✓ rent a car in bangladesh</span>
+            <span class="kw-pill">✓ best car rental service in dhaka</span>
+            <span class="kw-pill">✓ car rental in dhaka with driver</span>
+            <span class="kw-pill">✓ rent a car near me</span>
+            <span class="kw-pill">✓ online rent a car</span>
+            <span class="kw-pill">✓ car rental</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Top Promo & Header -->
+  <div class="promo-strip">Get up to 5000 Taka Off on Car Bookings • Hotline: +880 1798-855044</div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="#">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/04/Genesis-Rent-a-Car-LOGO.png" alt="Genesis Rent A Car">
+      </a>
+      <nav class="site-nav" aria-label="Primary preview">
+        <span>Rent Services ▾</span>
+        <span>Our Vehicles</span>
+        <span>Inter City Packages ▾</span>
+        <span>About Us</span>
+        <span>Contact Us</span>
+      </nav>
+      <div class="site-header__cta">
+        <a class="btn-green" href="#before-after-table">Reserve Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section [0]: Hero Banner -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="widget-tag">Section [0] • Widget [7a6b08c3] &amp; [44b993d] (H1)</span><br>
+          <span class="hero-eyebrow">● PREMIUM EXPERIENCE</span>
+          <h1>Reliable <span class="accent">Rent a Car Service</span> in Dhaka</h1>
+
+          <div style="margin-top:12px;">
+            <span class="widget-tag">Widget [6154edc2] • text-editor</span><br>
+            <div class="diff-before"><strong>Before:</strong> <s>Rent a car service in Dhaka. Book private cars, Toyota Hiace, Noah, luxury cars and buses with professional drivers for daily, monthly and outstation travel.</s></div>
+            <p class="hero-lead">
+              From daily office rides to monthly plans and outstation tours, choose reliable <mark class="seo-hl">car rental in Dhaka with driver</mark> from a fleet of clean sedans, Toyota Hiace, Noah, luxury SUVs, and AC buses.
+            </p>
+          </div>
+
+          <a class="btn-yellow" href="tel:+8801798855044">Call Now to Book Cars</a>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>4.9/5 RATING</strong>
+              <span>Verified Reviews</span>
+            </div>
+            <div class="hero-stat">
+              <strong>7,500+</strong>
+              <span class="widget-tag" style="margin-left:6px;">[7969dfd]</span>
+              <div class="diff-before"><strong>Before:</strong> <s>Happy Customer</s></div><br>
+              <span><mark class="seo-hl">Happy Customers</mark></span>
+            </div>
+            <div class="hero-stat">
+              <strong>9,000+</strong>
+              <span>Cars Dispatched</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-booking-mock">
+          <h3>Quick Online Car Booking</h3>
+          <p>Request an instant chauffeur-driven quote across Dhaka &amp; Bangladesh.</p>
+          <div class="mock-inputs">
+            <div class="mock-input">Pickup Location (e.g., Gulshan, Banani, Airport)</div>
+            <div class="mock-input">Select Vehicle Type (Sedan, Noah, Hiace, Luxury, Bus)</div>
+            <div class="mock-input">Phone / WhatsApp Number</div>
+            <button type="button" class="btn-green" style="width:100%;">Request Instant Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [1]-[2]: Trust Logos & Counters -->
+  <section class="light-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow-pill eyebrow-pill--light">5000+ Trusted Customers</span>
+        <h2>Trusted by Top Organizations Across Bangladesh</h2>
+        <p>Existing shared template [1238] &amp; counter grid [b40da15] preserved cleanly.</p>
+      </div>
+      <div class="partners-row">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/06/Rent-a-car-3.avif" alt="Beximco">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/10/fokir-group.png" alt="Fakir Group">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/06/Index-Group_Genesis-Rent-A-Car-Corporate-Partnar.png" alt="Index Group">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/06/yokohama-genesis-rent-a-car-partner.avif" alt="Yokohama">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/06/Rent-a-car-8.avif" alt="Asian TV">
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><strong>5000+</strong><span>Rentals Completed</span></div>
+        <div class="stat-box"><strong>950+</strong><span>Vehicles Available</span></div>
+        <div class="stat-box"><strong>4.9/5</strong><span>Customer Rating*</span></div>
+        <div class="stat-box"><strong>15+</strong><span>Years of Experience</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [3]-[4]: Explore Our Fleet -->
+  <section id="fleet" class="dark-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow-pill eyebrow-pill--dark">Our Fleet</span><br>
+        <span class="widget-tag">Section [3] • Widget [496f34a9] &amp; [24fbabec]</span>
+        <div class="diff-before"><strong>Before H2:</strong> <s>Explore Our Vehicles &amp; Rental Options</s></div>
+        <h2><mark class="seo-hl">Explore Our Dhaka Car Rental Fleet</mark></h2>
+        <div class="diff-before"><strong>Before Copy:</strong> <s>Explore our wide range of vehicles maintained to the highest standards for your comfort and safety.</s></div>
+        <p><mark class="seo-hl">Explore well-maintained vehicles for daily, monthly, and intercity <strong style="color:inherit;">car rental services</strong> across Dhaka and Bangladesh.</mark></p>
+      </div>
+
+      <div class="fleet-tabs">
+        <span class="fleet-tab fleet-tab--active">All</span>
+        <span class="fleet-tab">Private</span>
+        <span class="fleet-tab">Hiace</span>
+        <span class="fleet-tab">Bus</span>
+      </div>
+
+      <div class="fleet-cards">
+        <div class="fleet-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/05/Genesis-rent-a-car-Private-car.png" alt="Private Cars">
+          <div class="fleet-card__body">
+            <div class="fleet-card__top"><h3>Private Cars</h3><span class="fleet-card__price">From ৳3000/day</span></div>
+            <div class="fleet-card__specs"><span>• Toyota Corolla</span><span>• Toyota Axio</span><span>• Toyota Allion</span><span>• Toyota Premio</span></div>
+            <div class="fleet-card__btns"><span class="mini-btn">Daily Rent</span><span class="mini-btn">Monthly Rent</span></div>
+          </div>
+        </div>
+        <div class="fleet-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/05/Untitled-design-53.png" alt="Grand Cabin">
+          <div class="fleet-card__body">
+            <div class="fleet-card__top"><h3>Grand Cabin</h3><span class="fleet-card__price">From ৳7500/day</span></div>
+            <div class="fleet-card__specs"><span>• Toyota 15 Seats</span><span>• AC / Heater</span><span>• 4 Doors</span><span>• Chauffeur</span></div>
+            <div style="margin-top:4px;"><span class="widget-tag">Fix [bc458c1]/[08662ff]</span> <span class="diff-before"><s>Monthly Rently / Body Rently</s></span></div>
+            <div class="fleet-card__btns"><span class="mini-btn">Daily Rent</span><span class="mini-btn"><mark class="seo-hl">Monthly Rent</mark></span></div>
+          </div>
+        </div>
+        <div class="fleet-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/05/Untitled-design-51.png" alt="Bus & Mini Bus">
+          <div class="fleet-card__body">
+            <div class="fleet-card__top"><h3>Bus &amp; Mini Bus</h3><span class="fleet-card__price">From ৳11000/day</span></div>
+            <div class="fleet-card__specs"><span>• Nissan / Star Line</span><span>• 29–40 Seats</span><span>• AC / Heater</span><span>• Highway Ready</span></div>
+            <div class="fleet-card__btns"><span class="mini-btn">Daily Rent</span><span class="mini-btn">Book Now</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section [5]: Call Now CTA Strip -->
+      <div class="cta-strip" style="margin-top:44px;">
+        <div>
+          <span class="widget-tag">Section [5] • Widget [016a5e0] &amp; [b3b6f0a]</span><br>
+          <div class="diff-before"><strong>Before H2:</strong> <s>Call Now for Booking!</s></div>
+          <h2><mark class="seo-hl">Book Online or Call Us Anytime</mark></h2>
+          <div class="diff-before"><strong>Before Copy:</strong> <s>Book your premium ride today and experience luxury like never before. Our fleet is ready when you are.</s></div>
+          <p><mark class="seo-hl">Reserve your car online in minutes or call Genesis Rent a Car Dhaka directly. Your driver arrives on schedule, wherever you need to travel.</mark></p>
+          <div class="cta-perks">
+            <span>✓ No Hidden Fees</span>
+            <span>✓ 24/7 Support</span>
+            <span>✓ Free Cancellation</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn-yellow" href="tel:+8801798855044">Call Now</a>
+          <a class="btn-outline-dark" href="https://wa.me/8801798855044" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [6]: Car Rental Services We Offer -->
+  <section class="light-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="widget-tag widget-tag--light">Section [6] • Widget [7d0c02b4]</span><br>
+        <div class="diff-before diff-before--light"><strong>Before:</strong> <s>Rent A Car Services We Offer</s></div>
+        <h2><mark class="seo-hl">Car Rental Services We Offer</mark></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/09/Daily-Rent.png" alt="Daily Car Rental">
+          <div class="service-card__body">
+            <span class="widget-tag widget-tag--light">[be9bf4d]</span>
+            <h3>Daily Car Rental</h3>
+            <div class="diff-before diff-before--light"><strong>Before:</strong> <s>Need a car for the day? A flexible choice for meetings, airport trips, errands, or city travel.</s></div>
+            <p><mark class="seo-hl">Need to <strong style="color:inherit;">rent a car in Dhaka</strong> for a day? A flexible, chauffeur-driven option for office meetings, errands, and city travel.</mark></p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/09/Monthly-Rent.png" alt="Monthly Car Rental">
+          <div class="service-card__body">
+            <h3>Monthly Car Rental</h3>
+            <p>Need a car for regular use? Enjoy a convenient long-term rental without the hassle of ownership.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/09/Private-car-Rental.png" alt="Private Car Rental">
+          <div class="service-card__body">
+            <h3>Private Car Rental</h3>
+            <p>Travel comfortably with a private car for family trips, business meetings, or personal journeys.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/09/Luxury-car-Rental.png" alt="Luxury Car Rental">
+          <div class="service-card__body">
+            <h3>Luxury Car Rental</h3>
+            <p>Choose a premium vehicle for corporate travel, VIP guests, special events, or important occasions.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/09/Weeding-car-Rental.png" alt="Wedding Car Rental">
+          <div class="service-card__body">
+            <span class="widget-tag widget-tag--light">Typo Fix [bd571ed]</span>
+            <div class="diff-before diff-before--light"><strong>Before:</strong> <s>Weeding Car Rental</s></div>
+            <h3><mark class="seo-hl">Wedding Car Rental</mark></h3>
+            <p>Add comfort and elegance to your special day with a stylish car for your wedding celebration.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/10/Microbus-Rental.png" alt="Microbus Rental">
+          <div class="service-card__body">
+            <h3>Microbus Rental</h3>
+            <p>Travel comfortably with family or colleagues in a spacious Toyota Hiace or Noah microbus.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/10/Coaster-Rental.png" alt="Coaster Rental">
+          <div class="service-card__body">
+            <h3>Coaster Rental</h3>
+            <p>Keep your group together with a roomy Coaster for tours, outings, and events.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/10/Bus-Rental.png" alt="Bus Rental">
+          <div class="service-card__body">
+            <h3>Bus Rental</h3>
+            <p>Rent a spacious AC bus for large group trips, corporate outings, and guest transport.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/10/Daily-Rent-.png" alt="Airport Transfer">
+          <div class="service-card__body">
+            <h3>Airport Transfer</h3>
+            <p>Enjoy convenient 24/7 Dhaka airport pickups and drop-offs with comfortable private transport.</p>
+            <span class="learn-more">Learn more</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section [7]: Promo Offer Banner -->
+      <div class="promo-offer-box" style="margin-top:44px;">
+        <div>
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#d1fae5;">Limited Time Offer</span>
+          <h2 style="font-size:28px;margin:6px 0 8px;">Get Up-To 20% Off On Your First Ride</h2>
+          <p style="margin:0 0 16px;color:#ecfdf5;font-size:14.5px;">Experience premium comfort at a special price. Valid for new customers only. Use Promo Code: <strong>FIRST-GENESIS20</strong></p>
+          <a class="btn-outline-dark" href="#before-after-table">Book Now</a>
+        </div>
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/05/Untitled-design-56.png" alt="20% Off Offer Car" style="max-height:175px;margin-inline:auto;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [8]: Why Choose Genesis -->
+  <section class="dark-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow-pill eyebrow-pill--dark">Why Choose Genesis Rent A Car</span><br>
+        <span class="widget-tag">Section [8] • Grammar + Exact Keyword [02be61d] &amp; [a1e0ff0]</span>
+        <div class="diff-before"><strong>Before H2:</strong> <s>Why we are The Best Car Rental in Dhaka?</s></div>
+        <h2><mark class="seo-hl">Why Choose Genesis for the Best Car Rental Service in Dhaka</mark></h2>
+        <div class="diff-before"><strong>Before Copy:</strong> <s>At Genesis, we don't just rent cars; we provide peace of mind. Our commitment to quality and customer satisfaction sets us apart.</s></div>
+        <p><mark class="seo-hl">At Genesis, we don't just hand over keys. Whether you need to <strong style="color:inherit;">rent a car in Bangladesh</strong> for city commutes or highway tours, we pair clean vehicles with courteous drivers.</mark></p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="widget-tag">[3a6e44d] &amp; [e92cc38]</span>
+          <h3>Professional Drivers</h3>
+          <div class="diff-before"><strong>Before:</strong> <s>Our drivers are highly trained and know every corner of Dhaka, as well as being good at highway driving.</s></div>
+          <p><mark class="seo-hl">Our licensed drivers know every route in Dhaka well and bring years of safe highway driving experience for outstation trips.</mark></p>
+        </div>
+        <div class="why-card">
+          <h3>Well-Maintained Cars</h3>
+          <p>All vehicles are regularly inspected, cleaned, and maintained for maximum safety and comfort.</p>
+        </div>
+        <div class="why-card">
+          <span class="widget-tag">[f76056b]</span>
+          <h3>Affordable Pricing</h3>
+          <div class="diff-before"><strong>Before:</strong> <s>Transparent and competitive pricing with no hidden charges - perfect for daily, monthly, or corporate rentals.</s></div>
+          <p><mark class="seo-hl">Clear, fair rates with zero hidden fees across all our <strong style="color:inherit;">car rental Dhaka</strong> packages, monthly plans, and corporate rides.</mark></p>
+        </div>
+        <div class="why-card">
+          <span class="widget-tag">[951363a] &amp; [75331d0]</span>
+          <div class="diff-before"><strong>Before Title:</strong> <s>Fast Booking</s></div>
+          <h3><mark class="seo-hl">Easy Online Rent a Car Booking</mark></h3>
+          <div class="diff-before"><strong>Before:</strong> <s>Book your car within minutes via phone, WhatsApp, or online - quick response guaranteed.</s></div>
+          <p><mark class="seo-hl">Send your <strong style="color:inherit;">online rent a car</strong> request in minutes through our website form, WhatsApp, or hotline with quick confirmation.</mark></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [9]: Monthly Rent a Car Feature -->
+  <section class="subtle-section">
+    <div class="container">
+      <div class="monthly-grid">
+        <div>
+          <span class="eyebrow-pill eyebrow-pill--light">Monthly Package</span>
+          <h2 style="font-size:32px;margin-bottom:10px;">Monthly Rent a Car Service Across Dhaka &amp; Bangladesh</h2>
+          <p style="color:#475569;font-size:14.5px;margin:0;">Monthly Car Rental Service in Dhaka. From office commutes to family travel, enjoy dependable vehicles, flexible plans, and dedicated driver support every month.</p>
+          <div class="monthly-points">
+            <div class="monthly-point"><h4>Corporate Car Rental</h4><p>Dedicated monthly vehicles for companies seeking reliable transportation.</p></div>
+            <div class="monthly-point"><h4>Employee Transportation</h4><p>Safe daily transport solutions for office staff and teams.</p></div>
+            <div class="monthly-point"><h4>Executive Mobility</h4><p>Premium vehicles and drivers for executives and VIP guests.</p></div>
+            <div class="monthly-point"><h4>Long-Term Projects</h4><p>Flexible monthly packages for project teams and extended assignments.</p></div>
+          </div>
+        </div>
+        <div>
+          <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/06/Genesis-Rent-A-Car-Monthly-Car-Package.png" alt="Monthly Car Rental Package" style="border-radius:18px;box-shadow:0 16px 36px rgba(15,23,42,0.12);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [10]: Client Reviews -->
+  <section class="dark-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow-pill eyebrow-pill--dark">Testimonials</span>
+        <h2>What Our Clients Say</h2>
+        <p>Don't just take our word for it. Here's what our valued customers experience with Genesis Rent A Car.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p>“Booked a car for 3 days. Honestly, service ta smooth chilo. Driver time e ashche, gari clean chilo. No hassle, that’s what I liked most.”</p>
+          <div class="review-author">
+            <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/05/Saiful-Islam-Sahin.png" alt="Saiful Islam Shahin">
+            <div><strong>Saiful Islam Shahin</strong><br><small style="color:#94a3b8;">Gulshan, Dhaka</small></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <p>“I needed a car urgently for airport drop early morning. They managed it within short time. Didn’t expect this level of response. Good experience overall.”</p>
+          <div class="review-author">
+            <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/05/Manisha-Mow.png" alt="Manisha Mow">
+            <div><strong>Manisha Mow</strong><br><small style="color:#94a3b8;">Uttara, Dhaka</small></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <p>“Corporate use er jonno 2 ta car niyechilam ekta week er jonno. Everything was handled properly. Driver der behavior o professional chilo.”</p>
+          <div class="review-author">
+            <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/05/Shaila-Tuli.png" alt="Shaila Tuli">
+            <div><strong>Shaila Tuli</strong><br><small style="color:#94a3b8;">Banani, Dhaka</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [11]: Anywhere from Dhaka + Proposed Service Zone Block -->
+  <section class="light-section">
+    <div class="container">
+      <div class="dhaka-grid">
+        <div>
+          <span class="eyebrow-pill eyebrow-pill--light">Premium Car Rental Service</span>
+          <h2 style="font-size:38px;margin-bottom:8px;">Anywhere from <span style="color:#16a34a;">DHAKA.</span></h2>
+
+          <div class="proposed-coverage-box">
+            <span class="new-sec-badge new-sec-badge--light">Proposed New Elementor Block Inside Section [11]</span><br>
+            <p style="margin:0;font-size:14px;color:#0f172a;">
+              <mark class="seo-hl">Looking for a <strong style="color:inherit;">rent a car near me</strong> in Dhaka? Genesis <strong style="color:inherit;">Rent a Car Dhaka</strong> sends a driver right to your doorstep across Gulshan, Banani, Uttara, Dhanmondi, Mirpur, and all major city hubs, with highway travel across all 64 districts.</mark>
+            </p>
+            <div class="zone-pills">
+              <span class="zone-pill">Gulshan</span>
+              <span class="zone-pill">Banani</span>
+              <span class="zone-pill">Uttara</span>
+              <span class="zone-pill">Dhanmondi</span>
+              <span class="zone-pill">Baridhara</span>
+              <span class="zone-pill">Bashundhara R/A</span>
+              <span class="zone-pill">Mirpur</span>
+              <span class="zone-pill">Motijheel</span>
+              <span class="zone-pill">Chattogram • Sylhet • Nationwide</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn-green" href="tel:+8801798855044">Call Now</a>
+            <a class="btn-outline-dark" href="https://wa.me/8801798855044" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:14px;">
+          <iframe
+            title="Genesis Rent A Car Map"
+            style="width:100%;height:290px;border:0;border-radius:12px;"
+            loading="lazy"
+            src="https://maps.google.com/maps?q=Genesis%20Rent%20A%20Car&amp;t=m&amp;z=15&amp;output=embed&amp;iwloc=near"
+          ></iframe>
+          <p style="margin:10px 0 0;font-size:13px;color:#475569;"><strong>Office:</strong> 412/B Matir Masjid Rd, Dhaka 1219 • <strong>Hotline:</strong> +880 1798-855044</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section [12]: Frequently Asked Questions -->
+  <section class="subtle-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow-pill eyebrow-pill--light">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers about our car rental services, online booking process, and coverage across Bangladesh.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <span class="widget-tag widget-tag--light">Section [12] • Answer [4c65a914]</span>
+          <h3>1. How do I book a car with Genesis Rent A Car?</h3>
+          <div class="diff-before diff-before--light"><strong>Before:</strong> <s>Booking is simple! You can book directly through our website form, call us at +880 1798-855044, or message us on WhatsApp. We'll confirm your booking instantly.</s></div>
+          <p><mark class="seo-hl">Booking through our <strong style="color:inherit;">online rent a car</strong> service is quick and easy. Reserve through our website form, call us at +880 1798-855044, or message us on WhatsApp and our team will confirm your ride right away.</mark></p>
+        </div>
+        <div class="faq-item">
+          <span class="widget-tag widget-tag--light">Section [12] • Answer [06e30d7]</span>
+          <h3>2. Which areas do you provide car rental services in?</h3>
+          <div class="diff-before diff-before--light"><strong>Before:</strong> <s>We provide car rental services from Dhaka to any district across Bangladesh, as well as from any city to Dhaka. Whether you need airport transfers, intercity travel, business trips, or long-distance transportation, Genesis Rent A Car ensures a smooth and reliable journey.</s></div>
+          <p><mark class="seo-hl">We serve every neighborhood in Dhaka with fast doorstep pickup across Gulshan, Banani, Uttara, Dhanmondi, and Mirpur, as well as nationwide <strong style="color:inherit;">car rental in Bangladesh</strong> across all 64 districts.</mark></p>
+        </div>
+        <div class="faq-item">
+          <h3>3. What types of vehicles are available in your fleet?</h3>
+          <p>Our fleet includes sedans, SUVs, luxury cars, microbuses, family vehicles, and corporate transport options. All vehicles are regularly maintained for comfort, safety, and performance.</p>
+        </div>
+        <div class="faq-item">
+          <h3>4. Why choose Genesis Rent A Car?</h3>
+          <p>Genesis Rent A Car delivers trusted service, clean vehicles, licensed drivers, transparent pricing, and 24/7 customer support across Dhaka and Bangladesh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Before -> After Elementor Change Matrix -->
+  <section id="before-after-table" class="diff-matrix-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow-pill eyebrow-pill--dark">Elementor Block-by-Block Changelog</span>
+        <h2>Complete Before &amp; After Content Optimization Map (Page ID 36)</h2>
+        <p>Every update maps directly to existing Elementor widget IDs on your homepage, plus 1 proposed coverage block in Section [11].</p>
+      </div>
+      <div class="diff-table-wrap">
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>Elementor Section / Widget</th>
+              <th>Before (Live)</th>
+              <th>After (Proposed)</th>
+              <th>GSC Keywords &amp; Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rank Math Meta Title</strong><br><code>rank_math_title</code></td>
+              <td><s>Rent a Car Service in Dhaka | Call: 01798-85-50-44 | Genesis Rent A Car</s></td>
+              <td><mark class="seo-hl">Rent a Car Service in Dhaka | Genesis Rent A Car</mark></td>
+              <td>Already applied (48 chars; prevents SERP brand cutoff)</td>
+            </tr>
+            <tr>
+              <td><strong>Rank Math Meta Desc</strong><br><code>rank_math_description</code></td>
+              <td><s>Rent reliable cars in Dhaka &amp; Chittagong for daily trips, monthly packages, airport transfers &amp; intercity travel. Affordable rates, pro drivers, 24/7 support.</s></td>
+              <td><mark class="seo-hl">Looking for a reliable rent a car service in Dhaka? Book sedans, Toyota Hiace, Noah, and luxury vehicles with experienced drivers across Bangladesh.</mark></td>
+              <td>Natural phrasing for <code>rent a car service</code>, Dhaka, drivers &amp; Bangladesh</td>
+            </tr>
+            <tr>
+              <td><strong>Hero Lead</strong><br>Section [0] <code>[6154edc2]</code></td>
+              <td><s>Rent a car service in Dhaka. Book private cars, Toyota Hiace, Noah, luxury cars and buses with professional drivers for daily, monthly and outstation travel.</s></td>
+              <td><mark class="seo-hl">From daily office rides to monthly plans and outstation tours, choose reliable car rental in Dhaka with driver from a fleet of clean sedans, Toyota Hiace, Noah, luxury SUVs, and AC buses.</mark></td>
+              <td>Places <code>car rental in dhaka with driver</code> &amp; <code>car rental in dhaka</code> naturally</td>
+            </tr>
+            <tr>
+              <td><strong>Hero Stat Label</strong><br>Section [0] <code>[7969dfd]</code></td>
+              <td><s>Happy Customer</s></td>
+              <td><mark class="seo-hl">Happy Customers</mark></td>
+              <td>Grammar fix</td>
+            </tr>
+            <tr>
+              <td><strong>Fleet Intro Title &amp; Copy</strong><br>Section [3] <code>[496f34a9]</code>, <code>[24fbabec]</code></td>
+              <td><s>Explore Our Vehicles &amp; Rental Options</s><br><s>Explore our wide range of vehicles...</s></td>
+              <td><mark class="seo-hl">Explore Our Dhaka Car Rental Fleet</mark><br><mark class="seo-hl">Explore well-maintained vehicles for daily, monthly, and intercity car rental services across Dhaka and Bangladesh.</mark></td>
+              <td>Natural placement of <code>car rental services</code> &amp; <code>car rental</code></td>
+            </tr>
+            <tr>
+              <td><strong>Fleet Card Buttons</strong><br>Section [4] <code>[bc458c1]</code>, <code>[08662ff]</code></td>
+              <td><s>Monthly Rently</s> / <s>Body Rently</s></td>
+              <td><mark class="seo-hl">Monthly Rent</mark> / <mark class="seo-hl">Body Rent</mark></td>
+              <td>Typo fix across cards</td>
+            </tr>
+            <tr>
+              <td><strong>CTA Strip</strong><br>Section [5] <code>[016a5e0]</code>, <code>[b3b6f0a]</code></td>
+              <td><s>Call Now for Booking!</s><br><s>Book your premium ride today...</s></td>
+              <td><mark class="seo-hl">Book Online or Call Us Anytime</mark><br><mark class="seo-hl">Reserve your car online in minutes or call Genesis Rent a Car Dhaka directly. Your driver arrives on schedule, wherever you need to travel.</mark></td>
+              <td>Natural brand + <code>rent a car dhaka</code></td>
+            </tr>
+            <tr>
+              <td><strong>Services Heading &amp; Cards</strong><br>Section [6] <code>[7d0c02b4]</code>, <code>[be9bf4d]</code>, <code>[bd571ed]</code></td>
+              <td><s>Rent A Car Services We Offer</s><br><s>Weeding Car Rental</s><br><s>Need a car for the day?...</s></td>
+              <td><mark class="seo-hl">Car Rental Services We Offer</mark><br><mark class="seo-hl">Wedding Car Rental</mark><br><mark class="seo-hl">Need to rent a car in Dhaka for a day? A flexible, chauffeur-driven option for office meetings, errands, and city travel.</mark></td>
+              <td>Natural placement of <code>rent a car in dhaka</code>, <code>car rental services</code> &amp; fixes <code>Weeding</code> typo</td>
+            </tr>
+            <tr>
+              <td><strong>Why Choose Us</strong><br>Section [8] <code>[02be61d]</code>, <code>[a1e0ff0]</code>, <code>[e92cc38]</code>, <code>[f76056b]</code>, <code>[951363a]</code>, <code>[75331d0]</code></td>
+              <td><s>Why we are The Best Car Rental in Dhaka?</s><br><s>At Genesis, we don't just rent cars...</s><br><s>Clear, fair pricing...</s><br><s>Fast Booking</s></td>
+              <td><mark class="seo-hl">Why Choose Genesis for the Best Car Rental Service in Dhaka</mark><br><mark class="seo-hl">At Genesis, we don't just hand over keys. Whether you need to rent a car in Bangladesh for city commutes or highway tours, we pair clean vehicles with courteous drivers.</mark><br><mark class="seo-hl">Clear, fair rates with zero hidden fees across all our car rental Dhaka packages, monthly plans, and corporate rides.</mark><br><mark class="seo-hl">Easy Online Rent a Car Booking (Send your online rent a car request in minutes...)</mark></td>
+              <td>Natural placement of <code>best car rental service in dhaka</code>, <code>rent a car in bangladesh</code>, <code>car rental dhaka</code>, &amp; <code>online rent a car</code></td>
+            </tr>
+            <tr>
+              <td><strong>Proposed Coverage Block</strong><br>Section [11] (New Elementor Text Widget)</td>
+              <td><em>(Not present: Section [11] only had heading, buttons, and map)</em></td>
+              <td><mark class="seo-hl">Looking for a rent a car near me in Dhaka? Genesis Rent a Car Dhaka sends a driver right to your doorstep across Gulshan, Banani, Uttara, Dhanmondi, Mirpur, and all major city hubs, with highway travel across all 64 districts.</mark></td>
+              <td>Natural placement of <code>rent a car near me</code> &amp; <code>rent a car dhaka</code></td>
+            </tr>
+            <tr>
+              <td><strong>FAQ Answers #1 &amp; #2</strong><br>Section [12] <code>[4c65a914]</code>, <code>[06e30d7]</code></td>
+              <td><s>Booking is simple!...</s><br><s>We provide car rental services from Dhaka to any district...</s></td>
+              <td><mark class="seo-hl">Booking through our online rent a car service is quick and easy...</mark><br><mark class="seo-hl">We serve every neighborhood in Dhaka with fast doorstep pickup across Gulshan, Banani, Uttara, Dhanmondi, and Mirpur, as well as nationwide car rental in Bangladesh across all 64 districts.</mark></td>
+              <td>Natural placement of <code>online rent a car</code> &amp; <code>car rental in bangladesh</code> inside FAQ Schema</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const diffBtn = document.getElementById("btn-diff-mode");
+    const cleanBtn = document.getElementById("btn-clean-mode");
+    diffBtn?.addEventListener("click", () => {
+      document.body.classList.remove("clean-mode");
+      diffBtn.setAttribute("aria-pressed", "true");
+      cleanBtn?.setAttribute("aria-pressed", "false");
+    });
+    cleanBtn?.addEventListener("click", () => {
+      document.body.classList.add("clean-mode");
+      cleanBtn.setAttribute("aria-pressed", "true");
+      diffBtn?.setAttribute("aria-pressed", "false");
+    });
+  </script>
+</body>
+</html>

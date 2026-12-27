@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genesis Rent A Car — New Mega Menu &amp; Header Design Draft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070a09;
+      --bg-surface: #111614;
+      --bg-card: #161c19;
+      --border-dark: #242d29;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --brand-green: #11892f;
+      --brand-green-bright: #16a34a;
+      --brand-emerald: #10b981;
+      --brand-yellow: #facc15;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-mega: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Manrope", system-ui, sans-serif;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100%, var(--max-w));
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* 1. Top Promo Bar */
+    .promo-bar {
+      background: linear-gradient(90deg, #9d174d 0%, #be185d 18%, #065f46 52%, #11892f 100%);
+      color: #ffffff;
+      padding-block: 10px;
+      font-size: 14px;
+    }
+
+    .promo-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .promo-bar__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .promo-bar__badge img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .promo-bar__cta {
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      transition: background 0.18s ease;
+    }
+
+    .promo-bar__cta:hover {
+      background: #c2410c;
+    }
+
+    .promo-bar__timer {
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 15.5px;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .promo-bar__timer span {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+    }
+
+    .promo-bar__timer small {
+      font-size: 9.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    /* 2. Sticky Header + Mega Menu Anchor Root */
+    .site-header {
+      background: rgba(7, 10, 9, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 1.3vw, 20px);
+      min-height: 82px;
+    }
+
+    .site-logo img {
+      height: clamp(42px, 3.8vw, 52px);
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .header-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.4vw, 24px);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.3vw, 24px);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      position: static;
+    }
+
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 4px;
+      font-size: clamp(13px, 1.0vw, 15px);
+      font-weight: 600;
+      color: var(--text-soft);
+      background: transparent;
+      border: 0;
+      white-space: nowrap;
+      transition: color 0.16s ease;
+      position: relative;
+    }
+
+    .nav-trigger::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-emerald);
+      transform: scaleX(0);
+      transition: transform 0.18s ease;
+    }
+
+    .nav-trigger:hover,
+    .nav-item.is-open > .nav-trigger,
+    .nav-trigger[aria-current="page"] {
+      color: #4ade80;
+    }
+
+    .nav-item.is-open > .nav-trigger::after,
+    .nav-trigger:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-trigger:focus-visible {
+      outline: 2px solid #4ade80;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .nav-caret {
+      width: 10px;
+      height: 10px;
+      fill: currentColor;
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-item.is-open .nav-caret {
+      transform: rotate(180deg);
+    }
+
+    .nav-badge-new {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    /* Full-Container Mega Menu Panel */
+    .mega-panel {
+      position: absolute;
+      top: calc(100% + 1px);
+      left: 20px;
+      right: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      box-shadow: var(--shadow-mega);
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 120;
+    }
+
+    .nav-item.is-open > .mega-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Services Mega Grid: 3 Distinct Category Columns + 1 Featured Offer Visual Card */
+    .mega-grid--services {
+      display: grid;
+      grid-template-columns: 1.04fr 1.14fr 1.22fr 1.1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Inter City Mega Grid: 1 Highlighted Route Category Card + 1 Fleet Route Card */
+    .mega-grid--intercity {
+      display: grid;
+      grid-template-columns: 1.85fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .mega-col {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease;
+    }
+
+    .mega-col:hover,
+    .mega-col:focus-within {
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .mega-col-heading {
+      margin: 0;
+      padding: 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    a.mega-col-title {
+      width: 100%;
+      font-family: "Manrope", sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.05) 100%);
+      margin: 0;
+      padding: 11px 12px;
+      min-height: 46px;
+      border-left: 3px solid #22c55e;
+      border-bottom: 1px solid rgba(74, 222, 128, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    a.mega-col-title:hover,
+    a.mega-col-title:focus-visible {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.34) 0%, rgba(16, 185, 129, 0.12) 100%);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .mega-col-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #86efac;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    a.mega-col-title:hover .mega-col-chip,
+    a.mega-col-title:focus-visible .mega-col-chip,
+    a.mobile-subcat__title:hover .mega-col-chip,
+    a.mobile-subcat__title:focus-visible .mega-col-chip {
+      background: rgba(34, 197, 94, 0.28);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #ffffff;
+    }
+
+    .mega-col-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .mega-link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .mega-link-list > li:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 2px;
+    }
+
+    .mega-link-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .mega-link-card:hover {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: rgba(16, 185, 129, 0.30);
+      transform: translateX(2px);
+    }
+
+    .mega-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.26);
+      color: #4ade80;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mega-icon svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .mega-link-text strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .mega-link-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .mega-sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 2px 0 8px 24px;
+      padding: 2px 0 2px 12px;
+      border-left: 2px solid rgba(74, 222, 128, 0.40);
+    }
+
+    .mega-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-soft);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .mega-pill:hover {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    /* Monthly Column Highlights */
+    .mega-monthly-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .mega-monthly-list > li:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mega-monthly-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mega-monthly-link:hover {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.32);
+      color: #ffffff;
+    }
+
+    .mega-monthly-link small {
+      font-family: "Manrope", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .mega-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding: 10px 10px 2px;
+      font-family: "Manrope", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
+    .mega-all-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Inter City 2-Column Division Cards */
+    .intercity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+    }
+
+    .route-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .route-card:hover {
+      border-color: var(--brand-emerald);
+      background: rgba(16, 185, 129, 0.10);
+      transform: translateY(-1px);
+    }
+
+    .route-card strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .route-card span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .route-arrow {
+      color: #4ade80;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Visual Offer Showcase Card inside Mega Menu */
+    .mega-offer-card {
+      background: linear-gradient(155deg, rgba(17, 137, 47, 0.22) 0%, #0b110f 75%);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mega-offer-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d1210;
+      overflow: hidden;
+    }
+
+    .mega-offer-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mega-offer-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--brand-yellow);
+      color: #0f172a;
+      font-family: "Manrope", sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .mega-offer-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .mega-offer-body h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .mega-offer-body p {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .mega-offer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: var(--radius-pill);
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn-sm--green {
+      background: var(--brand-green-bright);
+      color: #ffffff;
+    }
+
+    .btn-sm--green:hover {
+      background: var(--brand-green);
+    }
+
+    .btn-sm--ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .btn-sm--ghost:hover {
+      border-color: #22c55e;
+      color: #86efac;
+    }
+
+    /* Header Right Controls */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.25vw, 18px);
+      flex-shrink: 0;
+    }
+
+    .header-support {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .header-support span {
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .header-support a {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(13.5px, 1.15vw, 15.5px);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .btn-reserve {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(9px, 0.9vw, 11px) clamp(14px, 1.5vw, 22px);
+      border-radius: var(--radius-pill);
+      background: var(--brand-green-bright);
+      color: #ffffff;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(13px, 1.05vw, 14.5px);
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.16s ease;
+    }
+
+    .btn-reserve:hover {
+      background: var(--brand-green);
+    }
+
+    /* Mobile Burger Button */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-dark);
+      color: #ffffff;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .menu-toggle svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Mobile Drawer Popover */
+    .mobile-drawer[popover] {
+      inset: 72px 12px auto 12px;
+      margin: 0 auto;
+      width: calc(100dvw - 24px);
+      max-width: 440px;
+      max-height: calc(100dvh - 88px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: #111614;
+      color: #f8fafc;
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-mega);
+    }
+
+    .mobile-drawer:not(:is(:popover-open, .\:popover-open)) {
+      display: none;
+    }
+
+    .mobile-offer-banner {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(17, 137, 47, 0.24), #0c120f);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .mobile-offer-banner img {
+      width: 88px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .mobile-offer-banner small {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brand-yellow);
+      letter-spacing: 0.04em;
+    }
+
+    .mobile-offer-banner strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .mobile-group {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .mobile-group > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      font-family: "Manrope", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .mobile-group > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-group > summary::after {
+      content: "▾";
+      color: #94a3b8;
+      transition: transform 0.16s ease;
+    }
+
+    .mobile-group[open] > summary::after {
+      transform: rotate(180deg);
+      color: #4ade80;
+    }
+
+    .mobile-group-body {
+      padding: 0 12px 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mobile-subcat {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+      display: grid;
+      gap: 0;
+    }
+
+    .mobile-subcat__heading {
+      margin: 0;
+      padding: 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    a.mobile-subcat__title {
+      width: 100%;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.05) 100%);
+      border-left: 3px solid #22c55e;
+      border-bottom: 1px solid rgba(74, 222, 128, 0.22);
+      padding: 10px 12px;
+      min-height: 42px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    a.mobile-subcat__title:hover,
+    a.mobile-subcat__title:focus-visible {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.34) 0%, rgba(16, 185, 129, 0.12) 100%);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .mobile-subcat__body {
+      padding: 10px 12px 12px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .mobile-subcat .mega-sub-pills {
+      padding: 2px 0 4px;
+    }
+
+    .mobile-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-link:hover {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #ffffff;
+    }
+
+    .mobile-link small {
+      font-family: "Manrope", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4ade80;
+      flex-shrink: 0;
+    }
+
+    .mobile-link > span {
+      color: #4ade80;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mobile-route-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mobile-route-chip {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    .mobile-drawer-cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Preview Canvas Backdrop below Header so Mega Menus can be tested interactively */
+    .preview-stage {
+      min-height: calc(100vh - 134px);
+      background:
+        linear-gradient(110deg, rgba(7, 10, 9, 0.94) 0%, rgba(7, 10, 9, 0.78) 55%, rgba(7, 10, 9, 0.50) 100%),
+        url("./hero-monthly-chauffeur.jpg") center / cover no-repeat;
+      padding-block: 56px 72px;
+    }
+
+    .preview-intro {
+      max-width: 720px;
+    }
+
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    .preview-intro h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .preview-intro p {
+      color: var(--text-soft);
+      font-size: 15.5px;
+      margin: 0 0 24px;
+    }
+
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .preview-btn {
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-family: "Manrope", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #86efac;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .preview-btn:hover {
+      background: var(--brand-green-bright);
+      color: #ffffff;
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .summary-card {
+      background: rgba(17, 22, 20, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      color: #4ade80;
+      margin-bottom: 6px;
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 1080px) {
+      .nav-list,
+      .header-support,
+      .btn-reserve {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .mega-panel {
+        display: none;
+      }
+
+      .summary-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .promo-bar {
+        display: none;
+      }
+
+      .header-inner {
+        min-height: 68px;
+      }
+
+      .site-logo img {
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Promo Bar -->
+  <div class="promo-bar">
+    <div class="container promo-bar__inner">
+      <span class="promo-bar__badge">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/12/genesis-rent-a-car-offer-icon.png" alt="" width="24" height="24">
+        Get up to <strong>5,000 Taka</strong> Off on Corporate &amp; Monthly Car Bookings
+      </span>
+      <a class="promo-bar__cta" href="tel:+8801798855044">Call Now</a>
+      <div class="promo-bar__timer" aria-label="Offer countdown">
+        <span>05 <small>DAYS</small></span>:
+        <span>23 <small>HR</small></span>:
+        <span>51 <small>MIN</small></span>:
+        <span>16 <small>SEC</small></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header with Visual Mega Menus -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="https://genesisrentacar.com.bd/">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/04/Genesis-Rent-a-Car-LOGO.png" alt="Genesis Rent A Car Logo">
+      </a>
+
+      <nav class="header-nav-wrap" aria-label="Primary">
+        <ul class="nav-list">
+          <!-- 1. Rent Services Mega Menu -->
+          <li class="nav-item" data-mega-item="services">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-services">
+              Rent Services
+              <svg class="nav-caret" viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg>
+            </button>
+
+            <div id="mega-services" class="mega-panel" role="region" aria-label="Rent Services Mega Menu">
+              <div class="mega-grid--services">
+                <!-- Column 1: Core Car Rentals -->
+                <div class="mega-col">
+                  <h3 class="mega-col-heading">
+                    <a class="mega-col-title" href="https://genesisrentacar.com.bd/private-car-rent/">
+                      <span>Private &amp; VIP Cars</span>
+                      <span class="mega-col-chip">Chauffeur</span>
+                    </a>
+                  </h3>
+                  <div class="mega-col-body">
+                  <ul class="mega-link-list">
+                    <li>
+                      <a class="mega-link-card" href="https://genesisrentacar.com.bd/private-car-rent/">
+                        <span class="mega-icon" aria-hidden="true">
+                          <svg viewBox="0 0 512 512"><path d="M135.2 117.4L109.1 192H402.9l-26.1-74.6C372.3 104.6 360.2 96 346.6 96H165.4c-13.6 0-25.7 8.6-30.2 21.4zM39.6 196.8L74.8 96.3C88.3 57.8 124.6 32 165.4 32H346.6c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2V400v48c0 17.7-14.3 32-32 32H448c-17.7 0-32-14.3-32-32V400H96v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V400 256c0-26.7 16.4-49.6 39.6-59.2z"/></svg>
+                        </span>
+                        <span class="mega-link-text">
+                          <strong>Private Car Rental</strong>
+                          <span>Daily chauffeur sedans across Dhaka</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="mega-link-card" href="https://genesisrentacar.com.bd/wedding-car-rental/">
+                        <span class="mega-icon" aria-hidden="true">
+                          <svg viewBox="0 0 512 512"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg>
+                        </span>
+                        <span class="mega-link-text">
+                          <strong>Wedding Car Rental</strong>
+                          <span>Decorated executive &amp; bridal vehicles</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="mega-link-card" href="https://genesisrentacar.com.bd/luxurious-car-rental/">
+                        <span class="mega-icon" aria-hidden="true">
+                          <svg viewBox="0 0 576 512"><path d="M309 106c11.4-7 19-19.7 19-34c0-22.1-17.9-40-40-40s-40 17.9-40 40c0 14.4 7.6 27 19 34L209.7 220.6c-9.1 18.2-32.7 23.4-48.6 10.7L72 160c5-6.7 8-15 8-24c0-22.1-17.9-40-40-40S0 113.9 0 136s17.9 40 40 40c.2 0 .5 0 .7 0L86.4 427.4c5.5 30.4 32 52.6 63 52.6H426.6c30.9 0 57.4-22.1 63-52.6L535.3 176c.2 0 .5 0 .7 0c22.1 0 40-17.9 40-40s-17.9-40-40-40s-40 17.9-40 40c0 9 3 17.3 8 24l-89.1 71.3c-15.9 12.7-39.5 7.5-48.6-10.7L309 106z"/></svg>
+                        </span>
+                        <span class="mega-link-text">
+                          <strong>Luxury Car Rental</strong>
+                          <span>Prado, Land Cruiser, Audi, BMW &amp; V8</span>
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                  </div>
+                </div>
+
+                <!-- Column 2: Microbus & Bus Fleet -->
+                <div class="mega-col">
+                  <h3 class="mega-col-heading">
+                    <a class="mega-col-title" href="https://genesisrentacar.com.bd/microbus-rental/">
+                      <span>Microbus &amp; Group Bus</span>
+                      <span class="mega-col-chip">7–30 Seats</span>
+                    </a>
+                  </h3>
+                  <div class="mega-col-body">
+                  <ul class="mega-link-list">
+                    <li>
+                      <a class="mega-link-card" href="https://genesisrentacar.com.bd/microbus-rental/">
+                        <span class="mega-icon" aria-hidden="true">
+                          <svg viewBox="0 0 640 512"><path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16H64V384c0 35.3 28.7 64 64 64h17.4c-1.1-5.2-1.4-10.5-1.4-16c0-44.2 35.8-80 80-80s80 35.8 80 80c0 5.5-.5 10.8-1.4 16H401.4c-1.1-5.2-1.4-10.5-1.4-16c0-44.2 35.8-80 80-80s80 35.8 80 80c0 5.5-.5 10.8-1.4 16H576c35.3 0 64-28.7 64-64V160h16c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16H576V48c0-26.5-21.5-48-48-48H112z"/></svg>
+                        </span>
+                        <span class="mega-link-text">
+                          <strong>Microbus Rental</strong>
+                          <span>7 to 14 seats for family &amp; tours</span>
+                        </span>
+                      </a>
+                      <div class="mega-sub-pills">
+                        <a class="mega-pill" href="https://genesisrentacar.com.bd/toyota-hiace-rental/">Toyota Hiace</a>
+                        <a class="mega-pill" href="https://genesisrentacar.com.bd/toyota-noah-rental/">Toyota Noah</a>
+                        <a class="mega-pill" href="https://genesisrentacar.com.bd/grand-cabin-rental/">Grand Cabin</a>
+                      </div>
+                    </li>
+                    <li>
+                      <a class="mega-link-card" href="https://genesisrentacar.com.bd/bus-rental/">
+                        <span class="mega-icon" aria-hidden="true">
+                          <svg viewBox="0 0 512 512"><path d="M96 0C60.7 0 32 28.7 32 64V288v96c0 35.3 28.7 64 64 64v32c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V448H320v32c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V448c35.3 0 64-28.7 64-64V288 64c0-35.3-28.7-64-64-64H96z"/></svg>
+                        </span>
+                        <span class="mega-link-text">
+                          <strong>Bus Rental</strong>
+                          <span>Corporate shuttles &amp; events</span>
+                        </span>
+                      </a>
+                      <div class="mega-sub-pills">
+                        <a class="mega-pill" href="https://genesisrentacar.com.bd/coaster-minibus-rental/">Coaster Minibus</a>
+                      </div>
+                    </li>
+                  </ul>
+                  </div>
+                </div>
+
+                <!-- Column 3: Monthly Rental Packages -->
+                <div class="mega-col">
+                  <h3 class="mega-col-heading">
+                    <a class="mega-col-title" href="https://genesisrentacar.com.bd/monthly-rent-a-car-dhaka/">
+                      <span>Monthly Car Rental</span>
+                      <span class="mega-col-chip">All Plans →</span>
+                    </a>
+                  </h3>
+                  <div class="mega-col-body">
+                  <ul class="mega-monthly-list">
+                    <li>
+                      <a class="mega-monthly-link" href="https://genesisrentacar.com.bd/monthly-private-car-rental-package/">
+                        <span>Monthly Private Car Rental</span>
+                        <small>From ৳45k</small>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="mega-monthly-link" href="https://genesisrentacar.com.bd/monthly-toyota-noah-rental-in-dhaka/">
+                        <span>Monthly Toyota Noah Rental</span>
+                        <small>৳75k/mo</small>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="mega-monthly-link" href="https://genesisrentacar.com.bd/monthly-toyota-hiace-rental-in-dhaka/">
+                        <span>Monthly Toyota Hiace Rental</span>
+                        <small>From ৳70k</small>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="mega-monthly-link" href="https://genesisrentacar.com.bd/monthly-grand-cabin-rental-in-dhaka/">
+                        <span>Monthly Grand Cabin Rental</span>
+                        <small>৳100k/mo</small>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="mega-monthly-link" href="https://genesisrentacar.com.bd/luxurious-monthly-car-rental-package/">
+                        <span>Monthly Luxurious Car Rental</span>
+                        <small>VIP SUV</small>
+                      </a>
+                    </li>
+                  </ul>
+                  <a class="mega-all-link" href="https://genesisrentacar.com.bd/monthly-rent-a-car-dhaka/">Compare Monthly Fleet &amp; Fuel Rates →</a>
+                  </div>
+                </div>
+
+                <!-- Column 4: Visual Promo Offer Card -->
+                <div class="mega-offer-card">
+                  <div class="mega-offer-media">
+                    <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/07/Toyota-Allion-2015-308-194.png" alt="Monthly Executive Car Package">
+                    <span class="mega-offer-tag">Save Up to ৳5,000</span>
+                  </div>
+                  <div class="mega-offer-body">
+                    <h4>Monthly Car With Driver From ৳45,000/mo</h4>
+                    <p>Chauffeur, servicing, papers &amp; 24/7 backup replacement included for offices &amp; families.</p>
+                    <div class="mega-offer-actions">
+                      <a class="btn-sm btn-sm--green" href="https://genesisrentacar.com.bd/monthly-rent-a-car-dhaka/">View Packages</a>
+                      <a class="btn-sm btn-sm--ghost" href="https://wa.me/8801798855044" target="_blank" rel="noopener">WhatsApp</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 2. Our Vehicles -->
+          <li class="nav-item">
+            <a class="nav-trigger" href="https://genesisrentacar.com.bd/our-vehicles/">Our Vehicles</a>
+          </li>
+
+          <!-- 3. Inter City Packages Mega Menu -->
+          <li class="nav-item" data-mega-item="intercity">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-intercity">
+              Inter City Packages
+              <svg class="nav-caret" viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg>
+            </button>
+
+            <div id="mega-intercity" class="mega-panel" role="region" aria-label="Inter City Packages Mega Menu">
+              <div class="mega-grid--intercity">
+                <div class="mega-col">
+                  <h3 class="mega-col-heading">
+                    <a class="mega-col-title" href="https://genesisrentacar.com.bd/inter-city-packages/">
+                      <span>All 8 Divisional Highway Corridors from Dhaka</span>
+                      <span class="mega-col-chip">View All Routes →</span>
+                    </a>
+                  </h3>
+                  <div class="mega-col-body">
+                  <div class="intercity-grid">
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-dhaka-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Dhaka All District Rent</strong>
+                        <span>Gazipur, Savar, Narayanganj &amp; Tangail</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-chattogram-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Chattogram All District Rent</strong>
+                        <span>Port City, Cumilla &amp; Cox’s Bazar route</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-sylhet-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Sylhet All District Rent</strong>
+                        <span>Sreemangal, Sunamganj &amp; Habiganj</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-rajshahi-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Rajshahi All District Rent</strong>
+                        <span>Bogura, Pabna, Natore &amp; Naogaon</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-khulna-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Khulna All District Rent</strong>
+                        <span>Jashore, Kushtia &amp; Padma Bridge route</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-barishal-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Barishal All District Rent</strong>
+                        <span>Kuakata, Patuakhali &amp; Bhola expressway</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-mymensingh-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Mymensingh All District Rent</strong>
+                        <span>Jamalpur, Netrokona &amp; Sherpur</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                    <a class="route-card" href="https://genesisrentacar.com.bd/dhaka-to-rangpur-all-district-rent/">
+                      <div>
+                        <strong>Dhaka to Rangpur All District Rent</strong>
+                        <span>Dinajpur, Saidpur &amp; Thakurgaon</span>
+                      </div>
+                      <span class="route-arrow">→</span>
+                    </a>
+                  </div>
+                  </div>
+                </div>
+
+                <!-- Right Offer Showcase Card -->
+                <div class="mega-offer-card">
+                  <div class="mega-offer-media">
+                    <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/07/Toyota-HIACE_Genesis-Rent-A-Car.png" alt="Inter-city Noah &amp; Hiace Fleet">
+                    <span class="mega-offer-tag">64 Districts Coverage</span>
+                  </div>
+                  <div class="mega-offer-body">
+                    <h4>Inter-City Corporate &amp; Family Highway Tours</h4>
+                    <p>One-way drops or multi-day round trips with highway-tested sedans, Noah &amp; 14-seat Hiace.</p>
+                    <div class="mega-offer-actions">
+                      <a class="btn-sm btn-sm--green" href="https://genesisrentacar.com.bd/inter-city-packages/">All Packages</a>
+                      <a class="btn-sm btn-sm--ghost" href="tel:+8801798855044">Call Hotline</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4. About Us -->
+          <li class="nav-item">
+            <a class="nav-trigger" href="https://genesisrentacar.com.bd/about/">About Us</a>
+          </li>
+
+          <!-- 5. Contact Us -->
+          <li class="nav-item">
+            <a class="nav-trigger" href="https://genesisrentacar.com.bd/contact/">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-support">
+          <span>24/7 SUPPORT</span>
+          <a href="tel:+8801798855044">+880 1798-855044</a>
+        </div>
+
+        <a class="btn-reserve" href="https://genesisrentacar.com.bd/contact/">Reserve Now</a>
+
+        <button class="menu-toggle" type="button" popovertarget="mobile-drawer" popovertargetaction="toggle" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer with Offer Banner -->
+    <div id="mobile-drawer" class="mobile-drawer" popover="auto" aria-label="Mobile Navigation">
+      <a class="mobile-offer-banner" href="https://genesisrentacar.com.bd/monthly-rent-a-car-dhaka/">
+        <img src="https://genesisrentacar.com.bd/wp-content/uploads/2026/07/Toyota-Allion-2015-308-194.png" alt="Monthly Car Offer">
+        <div>
+          <small>Save Up to ৳5,000</small>
+          <strong>Monthly Car With Driver From ৳45k/mo →</strong>
+        </div>
+      </a>
+
+      <ul class="mobile-nav-list">
+        <li>
+          <details class="mobile-group" open>
+            <summary>Rent Services</summary>
+            <div class="mobile-group-body">
+              <div class="mobile-subcat">
+                <h4 class="mobile-subcat__heading">
+                  <a class="mobile-subcat__title" href="https://genesisrentacar.com.bd/private-car-rent/">
+                    <span>Private &amp; VIP Cars</span>
+                    <span class="mega-col-chip">Chauffeur</span>
+                  </a>
+                </h4>
+                <div class="mobile-subcat__body">
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/private-car-rent/">Private Car Rental <span>→</span></a>
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/wedding-car-rental/">Wedding Car Rental <span>→</span></a>
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/luxurious-car-rental/">Luxury Car Rental <span>→</span></a>
+                </div>
+              </div>
+
+              <div class="mobile-subcat">
+                <h4 class="mobile-subcat__heading">
+                  <a class="mobile-subcat__title" href="https://genesisrentacar.com.bd/microbus-rental/">
+                    <span>Microbus &amp; Group Bus</span>
+                    <span class="mega-col-chip">7–30 Seats</span>
+                  </a>
+                </h4>
+                <div class="mobile-subcat__body">
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/microbus-rental/">Microbus Rental <small>7–14 Seats</small></a>
+                <div class="mega-sub-pills">
+                  <a class="mega-pill" href="https://genesisrentacar.com.bd/toyota-hiace-rental/">Toyota Hiace</a>
+                  <a class="mega-pill" href="https://genesisrentacar.com.bd/toyota-noah-rental/">Toyota Noah</a>
+                  <a class="mega-pill" href="https://genesisrentacar.com.bd/grand-cabin-rental/">Grand Cabin</a>
+                </div>
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/bus-rental/">Bus Rental <small>Group Tour</small></a>
+                <div class="mega-sub-pills">
+                  <a class="mega-pill" href="https://genesisrentacar.com.bd/coaster-minibus-rental/">Coaster Minibus</a>
+                </div>
+                </div>
+              </div>
+
+              <div class="mobile-subcat">
+                <h4 class="mobile-subcat__heading">
+                  <a class="mobile-subcat__title" href="https://genesisrentacar.com.bd/monthly-rent-a-car-dhaka/">
+                    <span>Monthly Car Rental</span>
+                    <span class="mega-col-chip">All Plans →</span>
+                  </a>
+                </h4>
+                <div class="mobile-subcat__body">
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/monthly-private-car-rental-package/">Monthly Private Car Rental <small>From ৳45k</small></a>
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/monthly-toyota-noah-rental-in-dhaka/">Monthly Toyota Noah Rental <small>৳75k/mo</small></a>
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/monthly-toyota-hiace-rental-in-dhaka/">Monthly Toyota Hiace Rental <small>From ৳70k</small></a>
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/monthly-grand-cabin-rental-in-dhaka/">Monthly Grand Cabin Rental <small>৳100k/mo</small></a>
+                <a class="mobile-link" href="https://genesisrentacar.com.bd/luxurious-monthly-car-rental-package/">Monthly Luxurious Car Rental <small>VIP SUV</small></a>
+                <a class="mega-all-link" href="https://genesisrentacar.com.bd/monthly-rent-a-car-dhaka/">Compare Monthly Fleet &amp; Fuel Rates →</a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <a class="mobile-link" href="https://genesisrentacar.com.bd/our-vehicles/">Our Vehicles <span>→</span></a>
+        </li>
+        <li>
+          <details class="mobile-group">
+            <summary>Inter City Packages</summary>
+            <div class="mobile-group-body">
+              <a class="mobile-link" href="https://genesisrentacar.com.bd/inter-city-packages/">All Inter City Packages</a>
+              <div class="mobile-route-grid">
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-dhaka-all-district-rent/">Dhaka All District</a>
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-chattogram-all-district-rent/">Chattogram Route</a>
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-sylhet-all-district-rent/">Sylhet Route</a>
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-rajshahi-all-district-rent/">Rajshahi Route</a>
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-khulna-all-district-rent/">Khulna Route</a>
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-barishal-all-district-rent/">Barishal Route</a>
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-mymensingh-all-district-rent/">Mymensingh Route</a>
+                <a class="mobile-route-chip" href="https://genesisrentacar.com.bd/dhaka-to-rangpur-all-district-rent/">Rangpur Route</a>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <a class="mobile-link" href="https://genesisrentacar.com.bd/about/">About Us <span>→</span></a>
+        </li>
+        <li>
+          <a class="mobile-link" href="https://genesisrentacar.com.bd/contact/">Contact Us <span>→</span></a>
+        </li>
+      </ul>
+
+      <div class="mobile-drawer-cta">
+        <a class="btn-sm btn-sm--green" href="https://wa.me/8801798855044" target="_blank" rel="noopener">WhatsApp Quote</a>
+        <a class="btn-sm btn-sm--ghost" href="tel:+8801798855044">Call +880 1798-855044</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Draft Preview Area -->
+  <main class="preview-stage">
+    <div class="container">
+      <div class="preview-intro">
+        <span class="preview-pill">Genesis Rent A Car • Navigation Draft</span>
+        <h1>Visual Mega Menu &amp; Mobile Drawer Design</h1>
+        <p>
+          Hover or click <strong>Rent Services</strong> or <strong>Inter City Packages</strong> in the top bar (or use the quick buttons below) to preview the multi-column mega menus, vehicle thumbnails, and live offer cards.
+        </p>
+
+        <div class="preview-controls">
+          <button type="button" class="preview-btn" data-open-mega="services">Preview "Rent Services" Mega Menu</button>
+          <button type="button" class="preview-btn" data-open-mega="intercity">Preview "Inter City" Mega Menu</button>
+        </div>
+      </div>
+
+      <div class="summary-cards">
+        <div class="summary-card">
+          <strong>Zero 3-Level Hover Hunting</strong>
+          <p>Flattens Private, Microbus, Bus, and Monthly rentals into 3 scannable columns so visitors reach Hiace, Noah, Grand Cabin, or Monthly cars in one click.</p>
+        </div>
+        <div class="summary-card">
+          <strong>Built-In Visual Offer Space</strong>
+          <p>Dedicated featured promo cards inside both desktop mega menus and the top of the mobile menu drawer highlight your ৳5,000 off &amp; monthly/highway offers.</p>
+        </div>
+        <div class="summary-card">
+          <strong>100% Site Menu Parity</strong>
+          <p>Every existing WordPress link, 8 divisional Inter City routes, Our Vehicles, About Us, Contact Us, 24/7 hotline, and Reserve CTA stays intact.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const megaItems = document.querySelectorAll("[data-mega-item]");
+    let activeMegaKey = null;
+    let pinnedMegaKey = null;
+    let lastHoverOpenedAt = 0;
+
+    function setMegaOpen(targetKey) {
+      activeMegaKey = targetKey;
+      megaItems.forEach((item) => {
+        const isMatch = item.dataset.megaItem === targetKey;
+        item.classList.toggle("is-open", isMatch);
+        const btn = item.querySelector(".nav-trigger");
+        if (btn) btn.setAttribute("aria-expanded", String(isMatch));
+      });
+    }
+
+    megaItems.forEach((item) => {
+      let closeTimer = null;
+      const key = item.dataset.megaItem;
+      const trigger = item.querySelector(".nav-trigger");
+
+      item.addEventListener("mouseenter", () => {
+        clearTimeout(closeTimer);
+        if (window.matchMedia("(min-width: 1081px)").matches && !pinnedMegaKey) {
+          if (activeMegaKey !== key) {
+            lastHoverOpenedAt = Date.now();
+          }
+          setMegaOpen(key);
+        }
+      });
+
+      item.addEventListener("mouseleave", () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          if (!pinnedMegaKey && item.classList.contains("is-open")) {
+            setMegaOpen(null);
+          }
+        }, 160);
+      });
+
+      trigger?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const justOpenedByHover = Date.now() - lastHoverOpenedAt < 350 && activeMegaKey === key;
+        if (justOpenedByHover) {
+          pinnedMegaKey = key;
+          setMegaOpen(key);
+          return;
+        }
+        const isAlreadyPinnedOpen = pinnedMegaKey === key && item.classList.contains("is-open");
+        if (isAlreadyPinnedOpen) {
+          pinnedMegaKey = null;
+          setMegaOpen(null);
+        } else {
+          pinnedMegaKey = key;
+          setMegaOpen(key);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-open-mega]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.openMega;
+        const isSame = activeMegaKey === key && pinnedMegaKey === key;
+        if (isSame) {
+          pinnedMegaKey = null;
+          setMegaOpen(null);
+        } else {
+          pinnedMegaKey = key;
+          setMegaOpen(key);
+        }
+      });
+    });
+
+    const closeAllMegas = (e) => {
+      if (!e.target.closest("[data-mega-item]") && !e.target.closest("[data-open-mega]")) {
+        pinnedMegaKey = null;
+        setMegaOpen(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", closeAllMegas);
+    document.addEventListener("click", closeAllMegas);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        pinnedMegaKey = null;
+        setMegaOpen(null);
+      }
+    });
+
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
+    }
+  </script>
+</body>
+</html>
